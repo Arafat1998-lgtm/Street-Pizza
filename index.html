@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Pizza — System Hub</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body {
+    background: var(--char);
+    color: var(--paper);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+  .hub { max-width: 720px; width: 100%; text-align: center; }
+  .hub h1 { font-size: 44px; margin-bottom: 6px; }
+  .hub .tag { font-family: var(--mono); color: var(--cheese); font-size: 13px; letter-spacing: 0.14em; margin-bottom: 40px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+
+  .hub-card {
+    color: var(--ink);
+    padding: 26px 18px 22px;
+    text-decoration: none;
+    display: block;
+    transition: transform 0.15s ease;
+  }
+  .hub-card:hover { transform: translateY(-3px); }
+  .hub-card .icon { font-size: 32px; margin-bottom: 10px; }
+  .hub-card h2 { font-size: 20px; color: var(--sauce-dark); margin-bottom: 8px; }
+  .hub-card p { font-size: 13px; color: var(--ink-soft); line-height: 1.4; margin: 0; }
+</style>
+</head>
+<body>
+<div class="hub">
+  <h1 class="display">🍕 Street Pizza</h1>
+  <div class="tag">SELF-SERVICE ORDER &amp; KITCHEN SYSTEM</div>
+
+  <div class="cards">
+    <a class="hub-card ticket on-kraft" href="order.html">
+      <div class="icon">📱</div>
+      <h2>Order</h2>
+      <p>What customers see when they scan the QR code at their table.</p>
+    </a>
+    <a class="hub-card ticket on-kraft" href="kitchen.html">
+      <div class="icon">🔥</div>
+      <h2>Kitchen board</h2>
+      <p>Live ticket rail for the kitchen — new, cooking, ready.</p>
+    </a>
+    <a class="hub-card ticket on-kraft" href="admin.html">
+      <div class="icon">🖨️</div>
+      <h2>Table QR cards</h2>
+      <p>Generate and print a QR code for every table.</p>
+    </a>
+  </div>
+</div>
+</body>
+</html>

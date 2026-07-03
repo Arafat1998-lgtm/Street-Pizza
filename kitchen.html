@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Pizza — Kitchen Board</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--char); color: var(--paper); min-height: 100vh; }
+
+  header.board-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 3px solid var(--char-2);
+  }
+  header.board-head h1 { font-size: 26px; }
+  header.board-head .clock { font-family: var(--mono); color: var(--cheese); font-size: 15px; }
+  header.board-head .tag { font-family: var(--mono); font-size: 11px; color: rgba(247,242,228,0.5); letter-spacing: 0.12em; }
+
+  .rail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    padding: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .rail { grid-template-columns: 1fr; }
+  }
+
+  .column-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 6px 14px;
+    border-bottom: 3px solid;
+  }
+  .column-head h2 { font-size: 18px; }
+  .column-head .count {
+    font-family: var(--mono);
+    background: rgba(255,255,255,0.08);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+  .col-new .column-head { border-color: var(--sauce); }
+  .col-preparing .column-head { border-color: var(--cheese); }
+  .col-ready .column-head { border-color: var(--basil); }
+
+  .tickets { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+
+  .ticket-card {
+    color: var(--ink);
+    padding: 16px 18px 18px;
+  }
+  .ticket-card .row1 { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .ticket-card .order-no { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+  .ticket-card .table-num { font-family: var(--display); font-size: 28px; color: var(--sauce-dark); }
+  .ticket-card .timer { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); text-align: right; }
+  .ticket-card .timer.late { color: var(--sauce); font-weight: 700; }
+
+  .ticket-card ul { list-style: none; margin: 10px 0; padding: 0; }
+  .ticket-card li { font-size: 14px; padding: 4px 0; border-bottom: 1px dashed rgba(34,31,28,0.15); display:flex; justify-content: space-between; gap: 8px; }
+  .ticket-card li .qty { font-family: var(--mono); font-weight: 700; color: var(--sauce-dark); flex-shrink:0; }
+
+  .ticket-card .actions { margin-top: 12px; display: flex; gap: 8px; }
+  .ticket-card .actions .btn { flex: 1; padding: 10px 12px; font-size: 13px; }
+
+  .col-empty {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: rgba(247,242,228,0.35);
+    padding: 30px 6px;
+    text-align: center;
+    border: 2px dashed rgba(247,242,228,0.15);
+    border-radius: 8px;
+    margin-top: 14px;
+  }
+
+  #soundToggle {
+    background: var(--char-2);
+    color: var(--paper);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: var(--mono);
+  }
+  #soundToggle.on { color: var(--cheese); }
+</style>
+</head>
+<body>
+
+<header class="board-head">
+  <div>
+    <h1 class="display">🍕 Street Pizza — Kitchen</h1>
+    <div class="tag">LIVE ORDER BOARD</div>
+  </div>
+  <div style="display:flex; align-items:center; gap:14px;">
+    <button id="soundToggle">🔔 Sound: off</button>
+    <div class="clock" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<div class="rail">
+  <section class="col-new">
+    <div class="column-head"><h2 class="display">New</h2><span class="count" id="countNew">0</span></div>
+    <div class="tickets" id="listNew"></div>
+  </section>
+  <section class="col-preparing">
+    <div class="column-head"><h2 class="display">On the fire</h2><span class="count" id="countPreparing">0</span></div>
+    <div class="tickets" id="listPreparing"></div>
+  </section>
+  <section class="col-ready">
+    <div class="column-head"><h2 class="display">Ready</h2><span class="count" id="countReady">0</span></div>
+    <div class="tickets" id="listReady"></div>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/kitchen.js"></script>
+</body>
+</html>
